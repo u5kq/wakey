@@ -133,3 +133,34 @@
 .settings-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;font-size:19px}
 .language-select{max-width:320px;cursor:pointer}
 .settings-panel .form-hint{margin-top:10px}
+
+
+/* Phase 07 — integration, mobile ergonomics and accessibility */
+:where(button, input, select, textarea, a, [tabindex]):focus-visible{outline:3px solid #777;outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button,.nav-item,.small-action,.alarm-toggle,.calendar-day{touch-action:manipulation}
+.nav-item{min-height:44px}
+.icon-button,.primary-button,.outline-button,.small-action{min-height:42px}
+.alarm-toggle{flex:0 0 42px;width:42px;height:26px}
+.alarm-toggle::after{width:20px;height:20px}
+.alarm-toggle:checked::after{transform:translateX(16px)}
+.home-empty{padding:18px 4px;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:760px){
+  .main-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .nav-item{min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;white-space:nowrap}
+  .nav-item span{width:auto}
+  .page-heading{flex-wrap:wrap}
+  .page-heading>div{min-width:0}
+  .flip-clock{justify-content:center}
+  .next-card{width:100%}
+}
+@media(max-width:380px){
+  .main-content{padding-left:16px;padding-right:16px}
+  .flip-clock{gap:3px}
+  .flip-digit{width:clamp(42px,15vw,52px);height:64px;font-size:clamp(42px,14vw,50px)}
+  .flip-colon{font-size:38px}
+  .managed-alarm{flex-wrap:wrap}
+  .managed-alarm-info{flex:1 1 calc(100% - 100px)}
+  .alarm-actions{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
