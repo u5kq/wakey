@@ -42,10 +42,10 @@
 - [x] Calendar and daily detail views
 
 ## Phase 06 — Analytics
-- [ ] Weekly summary
-- [ ] Monthly summary
-- [ ] Wake-up trend charts
-- [ ] Explain metric definitions
+- [x] Weekly summary (rolling 7-day window)
+- [x] Monthly summary (current calendar month)
+- [x] Wake-up time trend chart (valid completed records only)
+- [x] Explain metric definitions in the Analytics screen
 
 ## Phase 07 — Web integration
 - [ ] Integrate modules
