@@ -132,7 +132,7 @@ function openAlarmDialog(id = null) {
   const alarm = alarms.find(item => item.id === id);
   document.getElementById("dialogTitle").textContent = alarm ? "Edit alarm" : "New alarm";
   document.getElementById("alarmTime").value = alarm?.time || "07:00";
-  document.getElementById("alarmLabel").value = alarm?.label || "Wake up";
+  document.getElementById("alarmLabel").value = alarm?.label || (currentLanguage==="ja"?"起床":"Wake up");
   dayInputs.forEach(input => input.checked = alarm ? alarm.days.includes(input.value) : false);
   document.getElementById("alarmSound").value = alarm?.sound || "classic";
   document.getElementById("alarmSnooze").value = alarm?.snooze || "5";
@@ -333,7 +333,7 @@ function renderAnalytics() {
   document.getElementById("weeklyCompleted").textContent=String(weekRecords.filter(record=>record.status==="completed").length);
   document.getElementById("monthlyCompleted").textContent=String(completed);
   document.getElementById("successRate").textContent=total?Math.round(completed/total*100)+"%":"—";
-  document.getElementById("successCount").textContent=total?total+" recorded wake-ups":"No records yet";
+  document.getElementById("successCount").textContent=total?(currentLanguage==="ja"?total+"件の記録":total+" recorded wake-ups"):(currentLanguage==="ja"?"記録はまだありません":"No records yet");
   document.getElementById("weeklyRange").textContent=weekStart+" — "+todayKey;
   document.getElementById("monthlyRange").textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{month:"long",year:"numeric"}).format(todayDate);
   document.getElementById("completedTotal").textContent=String(completed);
@@ -405,6 +405,15 @@ function applyLanguage(){
  renderAlarms();renderHistory();renderAnalytics();
 }
 document.getElementById("languageSelect")?.addEventListener("change",event=>{currentLanguage=event.target.value;localStorage.setItem(LANGUAGE_KEY,currentLanguage);applyLanguage();});
+Object.assign(translations,{
+" — These are sample screens and sample alarm times. This website does not schedule alarms or ring in the background.":" — 画面とアラーム時刻はサンプルです。このウェブサイトはアラームの予約やバックグラウンドでの鳴動には対応していません。",
+" — Alarm settings are saved in this browser only. This web app does not ring or schedule real alarms.":" — アラーム設定はこのブラウザ内にのみ保存されます。このウェブアプリは実際のアラーム鳴動や予約には対応していません。",
+" — Missions are interactive demonstrations only. They do not control a real alarm or prevent an alarm from sounding.":" — ミッションは操作デモです。実際のアラーム制御や鳴動停止には対応していません。",
+" — Records are added manually for demonstration and saved only in this browser. The web prototype cannot detect real alarm dismissals or wake-up outcomes.":" — 記録はデモ用に手動で追加され、このブラウザ内にのみ保存されます。実際のアラーム解除や起床結果は自動検出できません。",
+" — Analytics are calculated from manually entered records stored in this browser. They are not automatic alarm or sleep measurements.":" — 分析はこのブラウザに手動登録された記録をもとに計算しています。アラームや睡眠の自動計測ではありません。",
+"Vibration off":"バイブレーションOFF","Vibration on":"バイブレーションON","Snooze ":"スヌーズ "," min":"分","No records yet":"記録はまだありません","of recorded wake-ups":"全記録に対する割合","Recorded times":"記録された時刻",
+"Wake-up completed":"起床成功","Not completed":"起床未達成"
+});
 const languageObserver=new MutationObserver(records=>{if(currentLanguage==="ja")records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translated(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);}));});
 languageObserver.observe(document.body,{childList:true,subtree:true});
 applyLanguage();
