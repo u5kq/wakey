@@ -29,10 +29,10 @@
 - [x] Per-alarm mission settings (selection saved; mission flow comes in Phase 04)
 
 ## Phase 04 — Mission experience
-- [ ] Mission selection
-- [ ] Math mission prototype
-- [ ] Memory mission prototype
-- [ ] QR mission feasibility review
+- [x] Mission selection screen
+- [x] Interactive math mission prototype
+- [x] Interactive memory sequence prototype
+- [x] QR mission feasibility review (requires camera permission and native/web compatibility review; deferred)
 - [ ] Photo mission feasibility review
 - [ ] Combined mission flow
 
