@@ -76,8 +76,12 @@
             <label class="field-label" for="alarmSnooze">SNOOZE INTERVAL</label>
             <select class="text-input" id="alarmSnooze"><option value="5">5 minutes</option><option value="8">8 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="off">Off</option></select>
             <label class="preference-check"><input id="alarmVibration" type="checkbox" checked><span>Vibration enabled</span></label>
-            <label class="field-label" for="alarmMission">DISMISS MISSION</label>
-            <select class="text-input" id="alarmMission"><option value="none">No mission</option><option value="math">Quick math</option><option value="memory">Memory sequence</option><option value="qr">QR check-in (planned)</option></select>
+            <span class="field-label">DISMISS MISSIONS / ORDER</span>
+            <div class="mission-choice-list" id="alarmMissionChoices">
+              <label><input type="checkbox" data-alarm-mission value="math"><span><strong>01</strong> Quick math</span></label>
+              <label><input type="checkbox" data-alarm-mission value="memory"><span><strong>02</strong> Memory sequence</span></label>
+            </div>
+            <p class="form-hint">Select one or both. Missions run in the order shown. QR check-in will be added in a later build.</p>
           </div>
           <div class="dialog-actions"><button type="button" class="outline-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save alarm</button></div>
         </form>
