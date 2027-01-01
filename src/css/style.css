@@ -164,3 +164,15 @@ button,.nav-item,.small-action,.alarm-toggle,.calendar-day{touch-action:manipula
   .alarm-actions{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Phase 08 — ordered multi-mission selection */
+.mission-choice-list{display:grid;gap:8px}
+.mission-choice-list label{display:block}
+.mission-choice-list input{position:absolute;opacity:0;pointer-events:none}
+.mission-choice-list label span{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#777;font-size:12px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.mission-choice-list label strong{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;font-size:9px;color:#999}
+.mission-choice-list input:checked+span{border-color:#171717;background:#f1f1ee;color:#171717}
+.mission-choice-list input:checked+span strong{background:#171717;border-color:#171717;color:#fff}
+.mission-choice-list input:focus-visible+span{outline:3px solid #777;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mission-choice-list label span{transition:none}}
