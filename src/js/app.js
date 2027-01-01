@@ -345,7 +345,7 @@ function showMissionSuccess(message) {
   const again=document.createElement("button");again.className="outline-button";again.textContent="Choose another mission";again.addEventListener("click",()=>{missionStage.innerHTML='<p class="eyebrow">MISSION READY</p><h2>Choose your challenge.</h2><p class="muted">Your demo progress stays on this screen.</p>';});
   missionStage.append(eyebrow,heading,copy,again);
 }
-document.querySelectorAll("[data-start-mission]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.startMission==="math")startMathMission();if(button.dataset.startMission==="memory")startMemoryMission();missionStage.scrollIntoView({behavior:"smooth",block:"start"});}));
+document.querySelectorAll("[data-start-mission]").forEach(button=>button.addEventListener("click",()=>{configuredMissionRun=null;if(button.dataset.startMission==="math")startMathMission();if(button.dataset.startMission==="memory")startMemoryMission();missionStage.scrollIntoView({behavior:"smooth",block:"start"});}));
 
 
 // Phase 05 — local wake-up history prototype.
