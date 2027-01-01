@@ -67,3 +67,10 @@ Complete one phase at a time. Each phase needs:
 3. Manual verification
 4. A commit with a descriptive message
 5. Updated documentation
+
+## Phase 07 — Japanese / English localization
+- [x] Add persistent Japanese / English language selection
+- [x] Translate navigation, screens, forms, buttons, notices, and empty states
+- [x] Localize dates, weekdays, calendar labels, and analytics periods
+- [x] Preserve user-entered alarm labels
+- [x] Apply language choice to dynamically rendered content
