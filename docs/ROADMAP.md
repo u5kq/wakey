@@ -77,3 +77,17 @@ Complete one phase at a time. Each phase needs:
 
 - [x] Preserve original English text when switching languages in either direction
 - [x] Keep custom alarm labels unchanged when translating the interface
+
+
+## Phase 07 — Web integration
+- [x] Connect HOME alarm preview to the alarm manager data
+- [x] Synchronize alarm changes across HOME and Alarms views
+- [x] Support direct view links and browser back / forward hash navigation
+- [x] Add active navigation semantics and mobile menu Escape handling
+- [x] Improve keyboard focus visibility and touch target sizing
+- [x] Improve narrow-screen layout for the clock and alarm controls
+- [x] Add local-storage write error feedback
+- [ ] Manual verification on current Safari and Chrome versions
+- [ ] Screen-reader review on iOS VoiceOver and desktop
+
+**Verification note:** Code-level integration is implemented. Real-device browser and assistive-technology checks remain pending. The web prototype still cannot ring reliably in the background or replace native iOS alarms.
