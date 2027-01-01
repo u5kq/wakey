@@ -14,12 +14,12 @@
     <header class="topbar">
       <a class="wordmark" href="#" aria-label="WAKEY. home">WAKEY<span>.</span></a>
       <span class="topbar-note">A BETTER START, EVERY DAY.</span>
-      <button class="icon-button menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="icon-button menu-button" id="menuButton" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
     </header>
 
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <p class="nav-caption">WORKSPACE</p>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Workspace">
         <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
         <button class="nav-item" data-view="alarms"><span>◷</span> Alarms</button>
         <button class="nav-item" data-view="missions"><span>✳</span> Missions</button>
@@ -46,11 +46,7 @@
         </section>
 
         <div class="section-heading"><div><p class="eyebrow">YOUR SCHEDULE</p><h2>Alarms</h2></div><button class="text-button" data-view="alarms">View all <span>↗</span></button></div>
-        <div class="alarm-list">
-          <article class="alarm-row"><div class="alarm-symbol">◷</div><div class="alarm-info"><strong>07:00</strong><span>Weekdays · Wake up</span></div><span class="alarm-state on">ON</span></article>
-          <article class="alarm-row"><div class="alarm-symbol">◷</div><div class="alarm-info"><strong>08:30</strong><span>Saturday · Slow morning</span></div><span class="alarm-state">OFF</span></article>
-          <article class="alarm-row"><div class="alarm-symbol">◷</div><div class="alarm-info"><strong>09:00</strong><span>Sunday · Day off</span></div><span class="alarm-state">OFF</span></article>
-        </div>
+        <div class="alarm-list" id="homeAlarmList" aria-live="polite"></div>
 
         <div class="bottom-grid">
           <article class="mini-card"><p class="eyebrow">WAKE-UP MISSION</p><h3>Start with intention.</h3><p class="muted">Choose a small challenge to begin your day.</p><button class="outline-button" data-view="missions">Explore missions ↗</button></article>
