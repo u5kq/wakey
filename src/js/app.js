@@ -212,7 +212,6 @@ alarmForm?.addEventListener("submit", event => {
   alarmDialog.close();
 });
 renderAlarms();
-renderHomeAlarms();
 
 
 // Phase 04 — interactive mission demonstrations.
