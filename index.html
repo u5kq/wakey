@@ -107,7 +107,17 @@
         <section class="history-detail" id="historyDetail" aria-live="polite"></section>
         <p class="prototype-warning"><strong>Prototype notice</strong> — Records are added manually for demonstration and saved only in this browser. The web prototype cannot detect real alarm dismissals or wake-up outcomes.</p>
       </section>
-      <section class="view placeholder-view" id="analyticsView"><p class="eyebrow">YOUR PATTERNS</p><h1>Analytics<span>.</span></h1><p>Wake-up insights will be implemented in Phase 06.</p></section>
+      <section class="view analytics-view" id="analyticsView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR PATTERNS</p><h1>Analytics<span>.</span></h1><p class="muted">Understand your mornings and build a steady rhythm.</p></div><span class="status-chip">LOCAL INSIGHTS</span></div>
+        <div class="analytics-period-grid">
+          <article class="analytics-card"><p class="eyebrow">THIS WEEK</p><strong class="analytics-value" id="weeklyCompleted">0</strong><span class="analytics-caption">completed wake-ups</span><div class="analytics-sub" id="weeklyRange">Last 7 days</div></article>
+          <article class="analytics-card"><p class="eyebrow">THIS MONTH</p><strong class="analytics-value" id="monthlyCompleted">0</strong><span class="analytics-caption">completed wake-ups</span><div class="analytics-sub" id="monthlyRange">Current month</div></article>
+          <article class="analytics-card"><p class="eyebrow">SUCCESS RATE</p><strong class="analytics-value" id="successRate">—</strong><span class="analytics-caption">of recorded wake-ups</span><div class="analytics-sub" id="successCount">No records yet</div></article>
+        </div>
+        <section class="analytics-panel"><div class="analytics-panel-heading"><div><p class="eyebrow">WAKE-UP TREND</p><h2>Last 7 days</h2></div><span class="analytics-caption">Recorded times</span></div><div class="trend-chart" id="wakeTrend" aria-label="Wake-up time trend for the last seven days"></div><p class="analytics-footnote">Only completed records with a valid time are shown. Earlier times appear higher.</p></section>
+        <section class="analytics-panel"><div class="analytics-panel-heading"><div><p class="eyebrow">RECORD BREAKDOWN</p><h2>Monthly overview</h2></div></div><div class="breakdown-row"><span>Completed</span><div class="breakdown-track"><i id="completedBar"></i></div><strong id="completedTotal">0</strong></div><div class="breakdown-row"><span>Not completed</span><div class="breakdown-track"><i id="missedBar"></i></div><strong id="missedTotal">0</strong></div></section>
+        <p class="prototype-warning"><strong>Prototype notice</strong> — Analytics are calculated from manually entered records stored in this browser. They are not automatic alarm or sleep measurements.</p>
+      </section>
       <section class="view placeholder-view" id="settingsView"><p class="eyebrow">PREFERENCES</p><h1>Settings<span>.</span></h1><p>Personal settings will be implemented in a later phase.</p></section>
     </main>
   </div>
