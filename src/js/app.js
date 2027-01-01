@@ -307,3 +307,59 @@ function addHistoryRecord(status) {
 document.getElementById("historyPrev")?.addEventListener("click",()=>{historyMonth=new Date(historyMonth.getFullYear(),historyMonth.getMonth()-1,1);renderHistory();});
 document.getElementById("historyNext")?.addEventListener("click",()=>{historyMonth=new Date(historyMonth.getFullYear(),historyMonth.getMonth()+1,1);renderHistory();});
 renderHistory();
+
+
+// Phase 06 — analytics derived from the existing local history records.
+function dateAtOffset(daysAgo) {
+  const date = new Date();
+  date.setHours(12,0,0,0);
+  date.setDate(date.getDate()-daysAgo);
+  return date;
+}
+function recordsBetween(startKey,endKey) {
+  return historyRecords.filter(record => record.date >= startKey && record.date <= endKey);
+}
+function renderAnalytics() {
+  const todayDate = new Date();
+  const todayKey = localDateKey(todayDate);
+  const weekStart = localDateKey(dateAtOffset(6));
+  const monthStart = localDateKey(new Date(todayDate.getFullYear(),todayDate.getMonth(),1));
+  const weekRecords = recordsBetween(weekStart,todayKey);
+  const monthRecords = recordsBetween(monthStart,todayKey);
+  const completed = monthRecords.filter(record=>record.status==="completed").length;
+  const missed = monthRecords.filter(record=>record.status==="missed").length;
+  const total = completed+missed;
+  document.getElementById("weeklyCompleted").textContent=String(weekRecords.filter(record=>record.status==="completed").length);
+  document.getElementById("monthlyCompleted").textContent=String(completed);
+  document.getElementById("successRate").textContent=total?Math.round(completed/total*100)+"%":"—";
+  document.getElementById("successCount").textContent=total?total+" recorded wake-ups":"No records yet";
+  document.getElementById("weeklyRange").textContent=weekStart+" — "+todayKey;
+  document.getElementById("monthlyRange").textContent=new Intl.DateTimeFormat("en",{month:"long",year:"numeric"}).format(todayDate);
+  document.getElementById("completedTotal").textContent=String(completed);
+  document.getElementById("missedTotal").textContent=String(missed);
+  document.getElementById("completedBar").style.width=(total?completed/total*100:0)+"%";
+  document.getElementById("missedBar").style.width=(total?missed/total*100:0)+"%";
+  const chart=document.getElementById("wakeTrend");
+  chart.innerHTML="";
+  const timed=[];
+  for(let offset=6;offset>=0;offset--){
+    const date=dateAtOffset(offset), key=localDateKey(date);
+    const record=historyRecords.filter(item=>item.date===key&&item.status==="completed"&&/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(item.time||"")).sort((a,b)=>a.time.localeCompare(b.time))[0];
+    if(record){const parts=record.time.split(":").map(Number);timed.push({key,time:parts[0]*60+parts[1],label:record.time});}
+  }
+  const min=timed.length?Math.min(...timed.map(x=>x.time)):360;
+  const max=timed.length?Math.max(...timed.map(x=>x.time)):600;
+  for(let offset=6;offset>=0;offset--){
+    const date=dateAtOffset(offset),key=localDateKey(date);
+    const record=timed.find(item=>item.key===key);
+    const column=document.createElement("div");column.className="trend-column";
+    const bar=document.createElement("div");bar.className="trend-bar";
+    if(record){bar.style.height=(35+(max===min?50:(max-record.time)/(max-min)*55))+"%";bar.title=record.label;bar.setAttribute("aria-label",key+" "+record.label);}
+    else{bar.classList.add("trend-empty");bar.style.height="7%";bar.setAttribute("aria-label",key+" no timed record");}
+    const time=document.createElement("span");time.className="trend-time";time.textContent=record?record.label:"—";
+    const day=document.createElement("span");day.className="trend-day";day.textContent=new Intl.DateTimeFormat("en",{weekday:"short"}).format(date);
+    column.append(time,bar,day);chart.append(column);
+  }
+}
+const analyticsNav=document.querySelectorAll('[data-view="analytics"]');
+analyticsNav.forEach(button=>button.addEventListener("click",renderAnalytics));
