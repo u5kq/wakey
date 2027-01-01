@@ -176,3 +176,9 @@ button,.nav-item,.small-action,.alarm-toggle,.calendar-day{touch-action:manipula
 .mission-choice-list input:checked+span strong{background:#171717;border-color:#171717;color:#fff}
 .mission-choice-list input:focus-visible+span{outline:3px solid #777;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mission-choice-list label span{transition:none}}
+
+
+/* Phase 08-02 — configured mission sequence runner */
+.mission-sequence-launch{max-width:900px;display:flex;align-items:flex-end;gap:14px;margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mission-sequence-launch>div{flex:1;min-width:0}.mission-sequence-launch .field-label{margin-top:0}.mission-sequence-launch .form-hint{margin-bottom:0}.mission-sequence-launch .primary-button{flex:0 0 auto}
+@media(max-width:560px){.mission-sequence-launch{align-items:stretch;flex-direction:column}.mission-sequence-launch .primary-button{align-self:flex-start}}
