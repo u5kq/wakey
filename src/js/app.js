@@ -412,7 +412,7 @@ Object.assign(translations,{
 " — Records are added manually for demonstration and saved only in this browser. The web prototype cannot detect real alarm dismissals or wake-up outcomes.":" — 記録はデモ用に手動で追加され、このブラウザ内にのみ保存されます。実際のアラーム解除や起床結果は自動検出できません。",
 " — Analytics are calculated from manually entered records stored in this browser. They are not automatic alarm or sleep measurements.":" — 分析はこのブラウザに手動登録された記録をもとに計算しています。アラームや睡眠の自動計測ではありません。",
 "Vibration off":"バイブレーションOFF","Vibration on":"バイブレーションON","Snooze ":"スヌーズ "," min":"分","No records yet":"記録はまだありません","of recorded wake-ups":"全記録に対する割合","Recorded times":"記録された時刻",
-"Wake-up completed":"起床成功","Not completed":"起床未達成"
+"Wake-up completed":"起床成功","Not completed":"起床未達成","MON":"月","TUE":"火","WED":"水","THU":"木","FRI":"金","SAT":"土","SUN":"日","ON":"オン","OFF":"オフ","Previous month":"前の月","Next month":"次の月","Toggle navigation":"ナビゲーションを開閉","Alarms.":"アラーム。","Missions.":"ミッション。","History.":"履歴。","Analytics.":"分析。"
 });
 const languageObserver=new MutationObserver(records=>{if(currentLanguage==="ja")records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translated(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);}));});
 languageObserver.observe(document.body,{childList:true,subtree:true});
