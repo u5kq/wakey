@@ -54,9 +54,13 @@
 - [ ] Document prototype limitations
 
 ## Phase 08 — Native iOS feasibility and implementation
-- [ ] Verify current iOS alarm APIs and entitlements
-- [ ] Build native architecture proposal
-- [ ] Implement native alarm flow
+- [x] Research Apple's AlarmKit framework and authorization flow
+- [x] Define SwiftUI + AlarmKit native architecture
+- [x] Define migration strategy from the web prototype
+- [ ] Confirm local Xcode / iOS SDK versions and deployment target
+- [ ] Create the native iOS project
+- [ ] Implement native alarm scheduling and management
+- [ ] Connect the mission experience to the alarm lifecycle
 - [ ] Device testing and reliability review
 
 ## Working agreement
@@ -91,3 +95,8 @@ Complete one phase at a time. Each phase needs:
 - [ ] Screen-reader review on iOS VoiceOver and desktop
 
 **Verification note:** Code-level integration is implemented. Real-device browser and assistive-technology checks remain pending. The web prototype still cannot ring reliably in the background or replace native iOS alarms.
+
+
+**Phase 08 research result:** AlarmKit is Apple's native framework for prominent scheduled alarms and timers, introduced for iOS/iPadOS 26. It supports one-time and weekly repeating schedules, authorization, scheduling, cancellation, state updates, and snooze/countdown flows. A native app must include a meaningful `NSAlarmKitUsageDescription` and handle denied authorization clearly. See [Apple AlarmKit](https://developer.apple.com/documentation/alarmkit) and [Scheduling an alarm with AlarmKit](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit).
+
+**Important product boundary:** AlarmKit owns the system alarm presentation and stop/countdown actions. WAKEY.'s custom mission should be treated as an app experience launched after the user opens the app or invokes an app action; do not promise that a custom mission can prevent the system alarm from being stopped. Countdown-style system UI requires a Live Activity implementation. The current web prototype remains a design/data prototype and is not itself a reliable alarm scheduler.
