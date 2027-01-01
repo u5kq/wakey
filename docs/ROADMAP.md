@@ -15,12 +15,12 @@
 **Acceptance:** The HOME screen renders at mobile and desktop sizes, navigation is understandable, and prototype-only behavior is clearly labeled.
 
 ## Phase 02 — Alarm management
-- [ ] Define alarm data model
-- [ ] Add alarm form
-- [ ] Edit and delete alarms
-- [ ] Repeat-day selection
-- [ ] Persist prototype data locally
-- [ ] Add validation and empty states
+- [x] Define alarm data model
+- [x] Add alarm form
+- [x] Edit and delete alarms
+- [x] Repeat-day selection
+- [x] Persist prototype data locally
+- [x] Add validation and empty states
 
 ## Phase 03 — Alarm customization
 - [ ] Sound preferences
