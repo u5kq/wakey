@@ -54,3 +54,98 @@ window.setTimeout(() => {
   updateFlipClock();
   window.setInterval(updateFlipClock, 60000);
 }, clockDelay);
+
+
+// Phase 02 — browser-only alarm management.
+const STORAGE_KEY = "wakey.alarms.v1";
+const alarmList = document.getElementById("alarmManagerList");
+const alarmDialog = document.getElementById("alarmDialog");
+const alarmForm = document.getElementById("alarmForm");
+const dayInputs = [...document.querySelectorAll("#dayPicker input")];
+let alarms = loadAlarms();
+let editingAlarmId = null;
+
+function loadAlarms() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch { return []; }
+}
+function saveAlarms() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(alarms));
+  renderAlarms();
+}
+function repeatText(days) {
+  if (!days.length) return "Once";
+  if (days.length === 7) return "Every day";
+  if (["月","火","水","木","金"].every(day => days.includes(day)) && days.length === 5) return "Weekdays";
+  if (["土","日"].every(day => days.includes(day)) && days.length === 2) return "Weekends";
+  return days.join(" · ");
+}
+function renderAlarms() {
+  if (!alarmList) return;
+  const sorted = [...alarms].sort((a,b) => a.time.localeCompare(b.time));
+  alarmList.innerHTML = "";
+  if (!sorted.length) {
+    alarmList.innerHTML = '<div class="empty-alarms">No alarms yet.<br>Tap “Add alarm” to create your first one.</div>';
+    return;
+  }
+  sorted.forEach(alarm => {
+    const row = document.createElement("article");
+    row.className = "managed-alarm";
+    const time = document.createElement("strong");
+    time.className = "managed-alarm-time";
+    time.textContent = alarm.time;
+    const info = document.createElement("div");
+    info.className = "managed-alarm-info";
+    const label = document.createElement("strong");
+    label.textContent = alarm.label || "Alarm";
+    const repeat = document.createElement("span");
+    repeat.textContent = repeatText(alarm.days);
+    info.append(label, repeat);
+    const actions = document.createElement("div");
+    actions.className = "alarm-actions";
+    const toggle = document.createElement("input");
+    toggle.type = "checkbox"; toggle.className = "alarm-toggle";
+    toggle.checked = alarm.enabled; toggle.setAttribute("aria-label", "Enable " + (alarm.label || "alarm"));
+    toggle.addEventListener("change", () => { alarm.enabled = toggle.checked; saveAlarms(); });
+    const edit = document.createElement("button");
+    edit.className = "small-action"; edit.textContent = "Edit";
+    edit.addEventListener("click", () => openAlarmDialog(alarm.id));
+    const remove = document.createElement("button");
+    remove.className = "small-action danger"; remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      if (window.confirm("Delete this alarm?")) { alarms = alarms.filter(item => item.id !== alarm.id); saveAlarms(); }
+    });
+    actions.append(toggle, edit, remove);
+    row.append(time, info, actions);
+    alarmList.append(row);
+  });
+}
+function openAlarmDialog(id = null) {
+  editingAlarmId = id;
+  const alarm = alarms.find(item => item.id === id);
+  document.getElementById("dialogTitle").textContent = alarm ? "Edit alarm" : "New alarm";
+  document.getElementById("alarmTime").value = alarm?.time || "07:00";
+  document.getElementById("alarmLabel").value = alarm?.label || "Wake up";
+  dayInputs.forEach(input => input.checked = alarm ? alarm.days.includes(input.value) : false);
+  alarmDialog.showModal();
+}
+document.getElementById("addAlarmButton")?.addEventListener("click", () => openAlarmDialog());
+document.getElementById("closeDialog")?.addEventListener("click", () => alarmDialog.close());
+document.getElementById("cancelDialog")?.addEventListener("click", () => alarmDialog.close());
+alarmForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = {
+    id: editingAlarmId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+    time: document.getElementById("alarmTime").value,
+    label: document.getElementById("alarmLabel").value.trim() || "Alarm",
+    days: dayInputs.filter(input => input.checked).map(input => input.value),
+    enabled: alarms.find(item => item.id === editingAlarmId)?.enabled ?? true
+  };
+  if (editingAlarmId) alarms = alarms.map(item => item.id === editingAlarmId ? data : item);
+  else alarms.push(data);
+  saveAlarms();
+  alarmDialog.close();
+});
+renderAlarms();
