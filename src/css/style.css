@@ -182,3 +182,14 @@ button,.nav-item,.small-action,.alarm-toggle,.calendar-day{touch-action:manipula
 .mission-sequence-launch{max-width:900px;display:flex;align-items:flex-end;gap:14px;margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .mission-sequence-launch>div{flex:1;min-width:0}.mission-sequence-launch .field-label{margin-top:0}.mission-sequence-launch .form-hint{margin-bottom:0}.mission-sequence-launch .primary-button{flex:0 0 auto}
 @media(max-width:560px){.mission-sequence-launch{align-items:stretch;flex-direction:column}.mission-sequence-launch .primary-button{align-self:flex-start}}
+
+
+/* STEP 08-03 — mission experience feedback and progress */
+.mission-stage{position:relative;overflow:hidden;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.mission-stage.is-active{border-color:#bdbdb8;background:#fff}
+.mission-stage.is-complete{border-color:#b7b7b0;background:#fdfdfb}
+.mission-stage.mission-enter{animation:mission-arrive .28s ease both}
+.mission-progress-label{display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:#555;font-size:10px;font-weight:700;letter-spacing:1.2px;font-variant-numeric:tabular-nums}
+.mission-stage.is-complete .mission-success-copy{color:#444}
+@keyframes mission-arrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mission-stage.mission-enter{animation:none}.mission-stage{transition:none}}
