@@ -93,6 +93,7 @@ function saveAlarms() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(alarms));
     renderAlarms();
     renderHomeAlarms();
+    renderMissionAlarmOptions();
   } catch (error) {
     window.alert(currentLanguage === "ja" ? "保存できませんでした。ブラウザの保存設定を確認してください。" : "Could not save. Please check your browser storage settings.");
   }
@@ -230,7 +231,7 @@ function startMathMission() {
   const input = document.createElement("input"); input.className = "text-input"; input.type = "number"; input.inputMode = "numeric"; input.placeholder = "Your answer"; input.setAttribute("aria-label","Answer"); input.required = true;
   const submit = document.createElement("button"); submit.className = "primary-button"; submit.type = "submit"; submit.textContent = "Check answer";
   const feedback = document.createElement("p"); feedback.className = "mission-feedback"; feedback.setAttribute("aria-live","polite");
-  form.append(input,submit); form.addEventListener("submit",event=>{event.preventDefault(); if(Number(input.value)===answer){showMissionSuccess("Correct. Mission complete.");}else{feedback.textContent="Not quite. Try again.";input.select();}});
+  form.append(input,submit); form.addEventListener("submit",event=>{event.preventDefault(); if(Number(input.value)===answer){completeMissionStep("Correct. Mission complete.");}else{feedback.textContent="Not quite. Try again.";input.select();}});
   missionStage.append(eyebrow,heading,question,form,feedback); input.focus();
 }
 function startMemoryMission() {
@@ -251,10 +252,89 @@ function startMemoryMission() {
     const input=document.createElement("input");input.className="text-input";input.type="text";input.inputMode="numeric";input.pattern="[0-9]{4}";input.maxLength=4;input.placeholder="4 digits";input.setAttribute("aria-label","Four digit sequence");input.required=true;
     const submit=document.createElement("button");submit.className="primary-button";submit.type="submit";submit.textContent="Check sequence";
     const feedback=document.createElement("p");feedback.className="mission-feedback";feedback.setAttribute("aria-live","polite");
-    form.append(input,submit);form.addEventListener("submit",event=>{event.preventDefault();if(input.value===memoryAnswer){showMissionSuccess("Great memory. Mission complete.");}else{feedback.textContent="That sequence doesn't match. Try again.";input.select();}});
+    form.append(input,submit);form.addEventListener("submit",event=>{event.preventDefault();if(input.value===memoryAnswer){completeMissionStep("Great memory. Mission complete.");}else{feedback.textContent="That sequence doesn't match. Try again.";input.select();}});
     missionStage.append(form,feedback);input.focus();
   },3500);
 }
+let configuredMissionRun = null;
+const missionAlarmSelect = document.getElementById("missionAlarmSelect");
+const runMissionSequenceButton = document.getElementById("runMissionSequence");
+
+function missionSequenceFor(alarm) {
+  return Array.isArray(alarm.missionSequence) ? alarm.missionSequence : (alarm.mission && alarm.mission !== "none" ? [alarm.mission] : []);
+}
+function renderMissionAlarmOptions() {
+  if (!missionAlarmSelect) return;
+  const previous = missionAlarmSelect.value;
+  missionAlarmSelect.innerHTML = "";
+  const available = alarms.filter(alarm => missionSequenceFor(alarm).length);
+  if (!available.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = currentLanguage === "ja" ? "ミッションを設定したアラームがありません" : "No alarms with missions configured";
+    missionAlarmSelect.append(option);
+    runMissionSequenceButton.disabled = true;
+    return;
+  }
+  available.forEach(alarm => {
+    const option = document.createElement("option");
+    option.value = alarm.id;
+    option.textContent = (alarm.time || "--:--") + " · " + (alarm.label || "Alarm") + (alarm.enabled ? "" : (currentLanguage === "ja" ? "（OFF）" : " (OFF)"));
+    missionAlarmSelect.append(option);
+  });
+  missionAlarmSelect.value = available.some(alarm => alarm.id === previous) ? previous : available[0].id;
+  runMissionSequenceButton.disabled = false;
+}
+function startConfiguredMissionSequence() {
+  const alarm = alarms.find(item => item.id === missionAlarmSelect?.value);
+  if (!alarm) return;
+  const sequence = missionSequenceFor(alarm).filter(name => name === "math" || name === "memory");
+  if (!sequence.length) return;
+  configuredMissionRun = { sequence, index: 0 };
+  startCurrentSequenceMission();
+  missionStage.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function startCurrentSequenceMission() {
+  if (!configuredMissionRun) return;
+  const mission = configuredMissionRun.sequence[configuredMissionRun.index];
+  if (mission === "math") startMathMission();
+  else if (mission === "memory") startMemoryMission();
+}
+function completeMissionStep(message) {
+  if (!configuredMissionRun) {
+    showMissionSuccess(message);
+    return;
+  }
+  activeMission = null;
+  window.clearTimeout(memoryTimer);
+  const completedIndex = configuredMissionRun.index;
+  const total = configuredMissionRun.sequence.length;
+  const nextButton = document.createElement("button");
+  nextButton.className = "primary-button";
+  nextButton.textContent = completedIndex + 1 < total
+    ? (currentLanguage === "ja" ? "次のミッションへ →" : "Next mission →")
+    : (currentLanguage === "ja" ? "シーケンスを完了" : "Complete sequence");
+  missionStage.innerHTML = "";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = (currentLanguage === "ja" ? "STEP " : "STEP ") + String(completedIndex + 1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
+  const heading = document.createElement("h2");
+  heading.textContent = "✓";
+  const copy = document.createElement("p");
+  copy.className = "mission-success-copy";
+  copy.textContent = message;
+  nextButton.addEventListener("click", () => {
+    configuredMissionRun.index += 1;
+    if (configuredMissionRun.index < total) {
+      startCurrentSequenceMission();
+    } else {
+      configuredMissionRun = null;
+      showMissionSuccess(currentLanguage === "ja" ? "すべてのミッションをクリアしました。" : "All missions complete.");
+    }
+  });
+  missionStage.append(eyebrow,heading,copy,nextButton);
+}
+runMissionSequenceButton?.addEventListener("click",startConfiguredMissionSequence);
 function showMissionSuccess(message) {
   activeMission = null;
   window.clearTimeout(memoryTimer);
@@ -449,7 +529,7 @@ function applyLanguage(){
  const selector=document.getElementById("languageSelect");if(selector)selector.value=currentLanguage;
  const locale=currentLanguage==="ja"?"ja-JP":"en-US";
  document.getElementById("todayLabel").textContent=new Intl.DateTimeFormat(locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
- renderAlarms();renderHistory();renderAnalytics();
+ renderAlarms();renderHistory();renderAnalytics();renderMissionAlarmOptions();
 }
 document.getElementById("languageSelect")?.addEventListener("change",event=>{currentLanguage=event.target.value;localStorage.setItem(LANGUAGE_KEY,currentLanguage);applyLanguage();});
 Object.assign(translations,{
