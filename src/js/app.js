@@ -218,3 +218,92 @@ function showMissionSuccess(message) {
   missionStage.append(eyebrow,heading,copy,again);
 }
 document.querySelectorAll("[data-start-mission]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.startMission==="math")startMathMission();if(button.dataset.startMission==="memory")startMemoryMission();missionStage.scrollIntoView({behavior:"smooth",block:"start"});}));
+
+
+// Phase 05 — local wake-up history prototype.
+const HISTORY_KEY = "wakey.history.v1";
+const calendarDays = document.getElementById("historyCalendarDays");
+const monthLabel = document.getElementById("historyMonthLabel");
+const historyDetail = document.getElementById("historyDetail");
+let historyRecords = loadHistory();
+let historyMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedHistoryDate = localDateKey(new Date());
+
+function localDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return y + "-" + m + "-" + d;
+}
+function loadHistory() {
+  try {
+    const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch { return []; }
+}
+function saveHistory() {
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyRecords));
+  renderHistory();
+}
+function recordsForDate(key) {
+  return historyRecords.filter(record => record.date === key);
+}
+function dateStatus(key) {
+  const records = recordsForDate(key);
+  if (records.some(record => record.status === "completed")) return "completed";
+  if (records.some(record => record.status === "missed")) return "missed";
+  return "";
+}
+function renderHistory() {
+  if (!calendarDays || !monthLabel || !historyDetail) return;
+  monthLabel.textContent = new Intl.DateTimeFormat("en", {month:"long",year:"numeric"}).format(historyMonth);
+  calendarDays.innerHTML = "";
+  const first = new Date(historyMonth.getFullYear(),historyMonth.getMonth(),1);
+  const offset = (first.getDay()+6)%7;
+  const count = new Date(historyMonth.getFullYear(),historyMonth.getMonth()+1,0).getDate();
+  for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.className="calendar-blank";calendarDays.append(blank);}
+  for(let day=1;day<=count;day++){
+    const date=new Date(historyMonth.getFullYear(),historyMonth.getMonth(),day);
+    const key=localDateKey(date);
+    const button=document.createElement("button");
+    button.type="button";button.className="calendar-day";button.textContent=String(day);
+    const status=dateStatus(key);if(status)button.classList.add("has-"+status);
+    if(key===selectedHistoryDate)button.classList.add("selected");
+    button.setAttribute("aria-label",key+(status?", "+status:""));
+    button.addEventListener("click",()=>{selectedHistoryDate=key;renderHistory();});
+    calendarDays.append(button);
+  }
+  renderHistoryDetail();
+}
+function renderHistoryDetail() {
+  historyDetail.innerHTML = "";
+  const date = new Date(selectedHistoryDate+"T12:00:00");
+  const heading=document.createElement("h2");
+  heading.textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(date);
+  const records=recordsForDate(selectedHistoryDate);
+  const list=document.createElement("div");list.className="history-record-list";
+  if(!records.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No records for this day yet.";list.append(empty);}
+  records.forEach(record=>{
+    const item=document.createElement("article");item.className="history-record";
+    const mark=document.createElement("span");mark.className="history-record-mark "+record.status;mark.textContent=record.status==="completed"?"✓":"—";
+    const info=document.createElement("div");info.className="history-record-info";
+    const name=document.createElement("strong");name.textContent=record.status==="completed"?"Wake-up completed":"Not completed";
+    const time=document.createElement("span");time.textContent=record.time+" · "+(record.note||"Manual entry");
+    info.append(name,time);item.append(mark,info);list.append(item);
+  });
+  const actions=document.createElement("div");actions.className="history-actions";
+  const complete=document.createElement("button");complete.className="primary-button";complete.textContent="＋ Log completed";
+  complete.addEventListener("click",()=>addHistoryRecord("completed"));
+  const missed=document.createElement("button");missed.className="outline-button";missed.textContent="＋ Log not completed";
+  missed.addEventListener("click",()=>addHistoryRecord("missed"));
+  actions.append(complete,missed);
+  historyDetail.append(heading,list,actions);
+}
+function addHistoryRecord(status) {
+  const now=new Date();
+  historyRecords.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),date:selectedHistoryDate,time:selectedHistoryDate===localDateKey(now)?now.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}):"Manual",status,note:"Manual entry"});
+  saveHistory();
+}
+document.getElementById("historyPrev")?.addEventListener("click",()=>{historyMonth=new Date(historyMonth.getFullYear(),historyMonth.getMonth()-1,1);renderHistory();});
+document.getElementById("historyNext")?.addEventListener("click",()=>{historyMonth=new Date(historyMonth.getFullYear(),historyMonth.getMonth()+1,1);renderHistory();});
+renderHistory();
