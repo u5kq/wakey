@@ -18,10 +18,10 @@ Purpose: show the next scheduled alarm and provide a clear overview of configure
 
 ### Components
 1. Header with WAKEY. wordmark and current date
-2. Next alarm card with time and repeat summary
+2. Signature split-flap clock showing the current local time\n3. Next alarm card with time and repeat summary
 3. Quick action to add an alarm
 4. Alarm list with enabled/disabled visual states
-5. Bottom navigation
+6. Bottom navigation
 
 ### States
 - No alarms: explain how to create the first alarm.
@@ -38,7 +38,7 @@ Purpose: show the next scheduled alarm and provide a clear overview of configure
 - Accent: restrained monochrome contrast
 - Typography: system sans-serif stack
 - Controls: clear focus indicators and accessible labels
-- Motion: short, non-essential transitions; respect reduced-motion preferences
+- Motion: split-flap number changes with restrained mechanical rotation; respect reduced-motion preferences\n- Clock: four independent monochrome flap tiles with a center seam and live local time
 
 ## Interaction principles
 
