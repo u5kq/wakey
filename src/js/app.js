@@ -150,7 +150,9 @@ function renderAlarms() {
     const detail = document.createElement("small");
     const soundNames = {classic:"Classic beep",soft:"Soft morning",digital:"Digital pulse",silent:"Silent"};
     const missionNames = {none:"No mission",math:"Quick math",memory:"Memory",qr:"QR check-in"};
-    detail.textContent = currentLanguage==="ja" ? ({classic:"クラシックビープ",soft:"ソフトモーニング",digital:"デジタルパルス",silent:"サイレント"}[alarm.sound]||"クラシックビープ")+" ・ スヌーズ "+(alarm.snooze==="off"?"オフ":(alarm.snooze||"5")+"分")+" ・ "+(alarm.vibration===false?"バイブレーションOFF":"バイブレーションON")+" ・ "+({none:"ミッションなし",math:"計算チャレンジ",memory:"記憶チャレンジ",qr:"QRチェックイン"}[alarm.mission]||"ミッションなし") : (soundNames[alarm.sound] || "Classic beep") + " · Snooze " + (alarm.snooze === "off" ? "Off" : (alarm.snooze || "5") + " min") + " · " + (alarm.vibration === false ? "Vibration off" : "Vibration on") + " · " + (missionNames[alarm.mission] || "No mission");
+    const selectedMissions = Array.isArray(alarm.missionSequence) ? alarm.missionSequence : (alarm.mission && alarm.mission !== "none" ? [alarm.mission] : []);
+    const missionSummary = selectedMissions.length ? selectedMissions.map(value => ({math:currentLanguage==="ja"?"計算":"Math",memory:currentLanguage==="ja"?"記憶":"Memory",qr:"QR"}[value] || value)).join(" → ") : (currentLanguage==="ja"?"ミッションなし":"No mission");
+    detail.textContent = currentLanguage==="ja" ? ({classic:"クラシックビープ",soft:"ソフトモーニング",digital:"デジタルパルス",silent:"サイレント"}[alarm.sound]||"クラシックビープ")+" ・ スヌーズ "+(alarm.snooze==="off"?"オフ":(alarm.snooze||"5")+"分")+" ・ "+(alarm.vibration===false?"バイブレーションOFF":"バイブレーションON")+" ・ "+missionSummary : (soundNames[alarm.sound] || "Classic beep") + " · Snooze " + (alarm.snooze === "off" ? "Off" : (alarm.snooze || "5") + " min") + " · " + (alarm.vibration === false ? "Vibration off" : "Vibration on") + " · " + missionSummary;
     info.append(label, repeat, detail);
     const actions = document.createElement("div");
     actions.className = "alarm-actions";
@@ -181,7 +183,8 @@ function openAlarmDialog(id = null) {
   document.getElementById("alarmSound").value = alarm?.sound || "classic";
   document.getElementById("alarmSnooze").value = alarm?.snooze || "5";
   document.getElementById("alarmVibration").checked = alarm?.vibration !== false;
-  document.getElementById("alarmMission").value = alarm?.mission || "none";
+  const savedSequence = Array.isArray(alarm?.missionSequence) ? alarm.missionSequence : (alarm?.mission && alarm.mission !== "none" ? [alarm.mission] : []);
+  document.querySelectorAll("[data-alarm-mission]").forEach(input => { input.checked = savedSequence.includes(input.value); });
   alarmDialog.showModal();
 }
 document.getElementById("addAlarmButton")?.addEventListener("click", () => openAlarmDialog());
@@ -197,7 +200,8 @@ alarmForm?.addEventListener("submit", event => {
     sound: document.getElementById("alarmSound").value,
     snooze: document.getElementById("alarmSnooze").value,
     vibration: document.getElementById("alarmVibration").checked,
-    mission: document.getElementById("alarmMission").value,
+    missionSequence: [...document.querySelectorAll("[data-alarm-mission]:checked")].map(input => input.value),
+    mission: [...document.querySelectorAll("[data-alarm-mission]:checked")].map(input => input.value)[0] || "none",
     enabled: alarms.find(item => item.id === editingAlarmId)?.enabled ?? true
   };
   if (editingAlarmId) alarms = alarms.map(item => item.id === editingAlarmId ? data : item);
