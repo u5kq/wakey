@@ -73,6 +73,16 @@
             <label><input type="checkbox" value="月"><span>月</span></label><label><input type="checkbox" value="火"><span>火</span></label><label><input type="checkbox" value="水"><span>水</span></label><label><input type="checkbox" value="木"><span>木</span></label><label><input type="checkbox" value="金"><span>金</span></label><label><input type="checkbox" value="土"><span>土</span></label><label><input type="checkbox" value="日"><span>日</span></label>
           </div>
           <p class="form-hint">曜日を選択しない場合は、1回限りのアラームとして保存します。</p>
+          <div class="custom-settings">
+            <p class="eyebrow">WAKE-UP EXPERIENCE</p>
+            <label class="field-label" for="alarmSound">ALARM SOUND</label>
+            <select class="text-input" id="alarmSound"><option value="classic">Classic beep</option><option value="soft">Soft morning</option><option value="digital">Digital pulse</option><option value="silent">Silent (visual prototype)</option></select>
+            <label class="field-label" for="alarmSnooze">SNOOZE INTERVAL</label>
+            <select class="text-input" id="alarmSnooze"><option value="5">5 minutes</option><option value="8">8 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="off">Off</option></select>
+            <label class="preference-check"><input id="alarmVibration" type="checkbox" checked><span>Vibration enabled</span></label>
+            <label class="field-label" for="alarmMission">DISMISS MISSION</label>
+            <select class="text-input" id="alarmMission"><option value="none">No mission</option><option value="math">Quick math</option><option value="memory">Memory sequence</option><option value="qr">QR check-in (planned)</option></select>
+          </div>
           <div class="dialog-actions"><button type="button" class="outline-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save alarm</button></div>
         </form>
       </dialog>
