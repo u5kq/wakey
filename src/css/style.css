@@ -100,3 +100,27 @@
 .history-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
 .history-actions .outline-button{margin:0}
 @media(max-width:520px){.history-calendar,.history-detail{padding:15px}.calendar-weekdays,.calendar-days{gap:2px}.calendar-day{border-radius:7px;font-size:12px}.calendar-day.has-completed::after,.calendar-day.has-missed::after{bottom:3px}}
+
+
+/* Phase 06 — analytics */
+.analytics-period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:900px}
+.analytics-card,.analytics-panel{border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px}
+.analytics-card .eyebrow{margin-bottom:16px}
+.analytics-value{display:block;font-size:clamp(32px,4vw,46px);letter-spacing:-2px;font-weight:650;font-variant-numeric:tabular-nums}
+.analytics-caption,.analytics-sub{display:block;color:#888;font-size:11px;margin-top:5px}
+.analytics-sub{font-size:10px;color:#aaa;margin-top:15px}
+.analytics-panel{max-width:900px;margin-top:14px}
+.analytics-panel-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.analytics-panel-heading .eyebrow{margin-bottom:5px}
+.analytics-panel-heading h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.trend-chart{height:190px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;border-bottom:1px solid var(--line);padding:0 4px}
+.trend-column{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.trend-time,.trend-day{font-size:9px;color:#888;font-variant-numeric:tabular-nums}
+.trend-bar{width:min(28px,70%);min-height:7px;background:#171717;border-radius:4px 4px 0 0}
+.trend-bar.trend-empty{background:#e8e8e5}
+.analytics-footnote{font-size:10px;color:#999;margin:12px 0 0}
+.breakdown-row{display:grid;grid-template-columns:110px 1fr 30px;gap:12px;align-items:center;margin:17px 0;font-size:11px;color:#777}
+.breakdown-row strong{text-align:right;color:#333;font-variant-numeric:tabular-nums}
+.breakdown-track{height:8px;background:#efefec;border-radius:8px;overflow:hidden}
+.breakdown-track i{display:block;height:100%;width:0;background:#171717;border-radius:8px}
+@media(max-width:650px){.analytics-period-grid{grid-template-columns:1fr}.analytics-card{padding:17px}.analytics-card .eyebrow{margin-bottom:8px}.analytics-sub{margin-top:8px}.analytics-panel{padding:16px}.trend-chart{gap:4px;height:165px}.trend-time,.trend-day{font-size:8px}.breakdown-row{grid-template-columns:92px 1fr 24px;gap:8px}}
