@@ -23,12 +23,6 @@ function showView(name, updateLocation = true) {
 navButtons.forEach((button) => {
   button.addEventListener("click", () => showView(button.dataset.view));
 });
-const initialView = window.location.hash.slice(1);
-showView(document.getElementById(initialView + "View") ? initialView : "home", false);
-window.addEventListener("hashchange", () => {
-  const requested = window.location.hash.slice(1);
-  if (document.getElementById(requested + "View")) showView(requested, false);
-});
 
 menuButton.addEventListener("click", () => {
   const isOpen = sidebar.classList.toggle("open");
@@ -211,7 +205,6 @@ alarmForm?.addEventListener("submit", event => {
   saveAlarms();
   alarmDialog.close();
 });
-renderAlarms();
 
 
 // Phase 04 — interactive mission demonstrations.
@@ -467,3 +460,12 @@ Object.assign(translations,{
 const languageObserver=new MutationObserver(records=>{if(currentLanguage==="ja")records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translated(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);}));});
 languageObserver.observe(document.body,{childList:true,subtree:true});
 applyLanguage();
+
+
+// Initialize shared views only after all data and language modules are ready.
+const initialView = window.location.hash.slice(1);
+showView(document.getElementById(initialView + "View") ? initialView : "home", false);
+window.addEventListener("hashchange", () => {
+  const requested = window.location.hash.slice(1);
+  if (document.getElementById(requested + "View")) showView(requested, false);
+});
