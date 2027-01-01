@@ -37,9 +37,9 @@
 - [ ] Combined mission flow
 
 ## Phase 05 — History
-- [ ] Define event model
-- [ ] Store sample/completed wake-up records
-- [ ] Calendar and daily detail views
+- [x] Define local wake-up event model
+- [x] Store manually entered completed/not-completed records
+- [x] Calendar and daily detail views
 
 ## Phase 06 — Analytics
 - [ ] Weekly summary
