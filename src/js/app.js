@@ -102,7 +102,11 @@ function renderAlarms() {
     label.textContent = alarm.label || "Alarm";
     const repeat = document.createElement("span");
     repeat.textContent = repeatText(alarm.days);
-    info.append(label, repeat);
+    const detail = document.createElement("small");
+    const soundNames = {classic:"Classic beep",soft:"Soft morning",digital:"Digital pulse",silent:"Silent"};
+    const missionNames = {none:"No mission",math:"Quick math",memory:"Memory",qr:"QR check-in"};
+    detail.textContent = (soundNames[alarm.sound] || "Classic beep") + " · Snooze " + (alarm.snooze === "off" ? "Off" : (alarm.snooze || "5") + " min") + " · " + (alarm.vibration === false ? "Vibration off" : "Vibration on") + " · " + (missionNames[alarm.mission] || "No mission");
+    info.append(label, repeat, detail);
     const actions = document.createElement("div");
     actions.className = "alarm-actions";
     const toggle = document.createElement("input");
@@ -129,6 +133,10 @@ function openAlarmDialog(id = null) {
   document.getElementById("alarmTime").value = alarm?.time || "07:00";
   document.getElementById("alarmLabel").value = alarm?.label || "Wake up";
   dayInputs.forEach(input => input.checked = alarm ? alarm.days.includes(input.value) : false);
+  document.getElementById("alarmSound").value = alarm?.sound || "classic";
+  document.getElementById("alarmSnooze").value = alarm?.snooze || "5";
+  document.getElementById("alarmVibration").checked = alarm?.vibration !== false;
+  document.getElementById("alarmMission").value = alarm?.mission || "none";
   alarmDialog.showModal();
 }
 document.getElementById("addAlarmButton")?.addEventListener("click", () => openAlarmDialog());
@@ -141,6 +149,10 @@ alarmForm?.addEventListener("submit", event => {
     time: document.getElementById("alarmTime").value,
     label: document.getElementById("alarmLabel").value.trim() || "Alarm",
     days: dayInputs.filter(input => input.checked).map(input => input.value),
+    sound: document.getElementById("alarmSound").value,
+    snooze: document.getElementById("alarmSnooze").value,
+    vibration: document.getElementById("alarmVibration").checked,
+    mission: document.getElementById("alarmMission").value,
     enabled: alarms.find(item => item.id === editingAlarmId)?.enabled ?? true
   };
   if (editingAlarmId) alarms = alarms.map(item => item.id === editingAlarmId ? data : item);
