@@ -1,0 +1,69 @@
+# WAKEY. — Development Roadmap
+
+## Phase 00 — Foundation
+- [x] Create GitHub repository
+- [x] Define product direction
+- [x] Establish documentation
+- [x] Establish initial web project structure
+
+## Phase 01 — HOME screen prototype
+- [x] Responsive monochrome HOME screen
+- [x] Navigation between prototype sections
+- [x] Alarm list visual states
+- [ ] Review on iPhone and refine spacing/accessibility
+
+**Acceptance:** The HOME screen renders at mobile and desktop sizes, navigation is understandable, and prototype-only behavior is clearly labeled.
+
+## Phase 02 — Alarm management
+- [ ] Define alarm data model
+- [ ] Add alarm form
+- [ ] Edit and delete alarms
+- [ ] Repeat-day selection
+- [ ] Persist prototype data locally
+- [ ] Add validation and empty states
+
+## Phase 03 — Alarm customization
+- [ ] Sound preferences
+- [ ] Snooze settings
+- [ ] Vibration preference
+- [ ] Per-alarm mission settings
+
+## Phase 04 — Mission experience
+- [ ] Mission selection
+- [ ] Math mission prototype
+- [ ] Memory mission prototype
+- [ ] QR mission feasibility review
+- [ ] Photo mission feasibility review
+- [ ] Combined mission flow
+
+## Phase 05 — History
+- [ ] Define event model
+- [ ] Store sample/completed wake-up records
+- [ ] Calendar and daily detail views
+
+## Phase 06 — Analytics
+- [ ] Weekly summary
+- [ ] Monthly summary
+- [ ] Wake-up trend charts
+- [ ] Explain metric definitions
+
+## Phase 07 — Web integration
+- [ ] Integrate modules
+- [ ] Responsive and accessibility review
+- [ ] Cross-browser testing
+- [ ] Document prototype limitations
+
+## Phase 08 — Native iOS feasibility and implementation
+- [ ] Verify current iOS alarm APIs and entitlements
+- [ ] Build native architecture proposal
+- [ ] Implement native alarm flow
+- [ ] Device testing and reliability review
+
+## Working agreement
+
+Complete one phase at a time. Each phase needs:
+1. A clear scope
+2. A working implementation or documented decision
+3. Manual verification
+4. A commit with a descriptive message
+5. Updated documentation
