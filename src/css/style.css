@@ -40,3 +40,11 @@
 .form-hint{font-size:11px;color:#888;line-height:1.6}
 .dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:25px}
 @media(max-width:520px){.alarms-view .page-heading{align-items:flex-start;flex-direction:column}.managed-alarm{gap:9px;padding:13px}.managed-alarm-time{font-size:22px;min-width:78px}.alarm-actions{gap:4px}.small-action{padding:7px 6px}.alarm-dialog{padding:20px}.day-picker label span{width:34px;height:34px}}
+
+/* Phase 03 — per-alarm customization */
+.custom-settings{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+.custom-settings .eyebrow{margin-bottom:4px}
+.custom-settings select{appearance:auto;font-size:13px}
+.preference-check{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:#555}
+.preference-check input{width:17px;height:17px;accent-color:#171717}
+.managed-alarm-info small{font-size:10px;line-height:1.5;color:#999}
