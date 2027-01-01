@@ -48,3 +48,25 @@
 .preference-check{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:#555}
 .preference-check input{width:17px;height:17px;accent-color:#171717}
 .managed-alarm-info small{font-size:10px;line-height:1.5;color:#999}
+
+
+/* Phase 04 — mission experience */
+.mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:900px}
+.mission-card{display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mission-number{font-size:9px;letter-spacing:1.3px;color:#999;font-weight:700}
+.mission-symbol{display:grid;place-items:center;width:43px;height:43px;margin:22px 0 13px;border:1px solid var(--line);border-radius:50%;font-size:22px}
+.mission-card h2{font-size:19px;letter-spacing:-.5px;margin:0 0 7px}
+.mission-card p{font-size:12px;line-height:1.6;color:#888;margin:0 0 18px}
+.mission-card .primary-button{margin-top:auto}
+.mission-card-muted{background:#f1f1ee}
+.coming-soon{font-size:9px;letter-spacing:1px;color:#999;margin-top:auto}
+.mission-stage{max-width:900px;margin-top:20px;padding:25px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:175px}
+.mission-stage h2{font-size:24px;letter-spacing:-.7px;margin:0 0 12px}
+.mission-question{font-size:clamp(34px,6vw,52px);font-weight:650;letter-spacing:-1.5px;margin:22px 0}
+.mission-answer-form{display:flex;gap:9px;max-width:390px}
+.mission-answer-form .text-input{min-width:0;flex:1}
+.mission-feedback{font-size:12px;color:#777;min-height:18px}
+.memory-sequence{font-size:clamp(38px,8vw,58px);font-weight:700;letter-spacing:12px;font-variant-numeric:tabular-nums;margin:24px 0}
+.mission-success-copy{font-size:14px;color:#777}
+@media(max-width:850px){.mission-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.mission-grid{grid-template-columns:1fr}.mission-card{min-height:215px}.mission-answer-form{flex-direction:column}.mission-answer-form .primary-button{align-self:flex-start}.mission-stage{padding:20px}}
