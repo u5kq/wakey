@@ -96,7 +96,17 @@
         <section class="mission-stage" id="missionStage" aria-live="polite"><p class="eyebrow">MISSION READY</p><h2>Choose your challenge.</h2><p class="muted">Your demo progress stays on this screen.</p></section>
         <p class="prototype-warning"><strong>Prototype notice</strong> — Missions are interactive demonstrations only. They do not control a real alarm or prevent an alarm from sounding.</p>
       </section>
-      <section class="view placeholder-view" id="historyView"><p class="eyebrow">YOUR RECORDS</p><h1>History<span>.</span></h1><p>Wake-up records will be implemented in Phase 05.</p></section>
+      <section class="view history-view" id="historyView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR RECORDS</p><h1>History<span>.</span></h1><p class="muted">Look back on your mornings.</p></div><span class="status-chip">LOCAL RECORDS</span></div>
+        <section class="history-calendar">
+          <div class="calendar-heading"><button class="icon-button" id="historyPrev" aria-label="Previous month">←</button><h2 id="historyMonthLabel"></h2><button class="icon-button" id="historyNext" aria-label="Next month">→</button></div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          <div class="calendar-days" id="historyCalendarDays"></div>
+          <div class="history-legend"><span><i class="legend-success"></i> Completed</span><span><i class="legend-missed"></i> Not completed</span></div>
+        </section>
+        <section class="history-detail" id="historyDetail" aria-live="polite"></section>
+        <p class="prototype-warning"><strong>Prototype notice</strong> — Records are added manually for demonstration and saved only in this browser. The web prototype cannot detect real alarm dismissals or wake-up outcomes.</p>
+      </section>
       <section class="view placeholder-view" id="analyticsView"><p class="eyebrow">YOUR PATTERNS</p><h1>Analytics<span>.</span></h1><p>Wake-up insights will be implemented in Phase 06.</p></section>
       <section class="view placeholder-view" id="settingsView"><p class="eyebrow">PREFERENCES</p><h1>Settings<span>.</span></h1><p>Personal settings will be implemented in a later phase.</p></section>
     </main>
