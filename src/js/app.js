@@ -76,10 +76,10 @@ function saveAlarms() {
   renderAlarms();
 }
 function repeatText(days) {
-  if (!days.length) return "Once";
-  if (days.length === 7) return "Every day";
-  if (["月","火","水","木","金"].every(day => days.includes(day)) && days.length === 5) return "Weekdays";
-  if (["土","日"].every(day => days.includes(day)) && days.length === 2) return "Weekends";
+  if (!days.length) return currentLanguage==="ja"?"1回のみ":"Once";
+  if (days.length === 7) return currentLanguage==="ja"?"毎日":"Every day";
+  if (["月","火","水","木","金"].every(day => days.includes(day)) && days.length === 5) return currentLanguage==="ja"?"平日":"Weekdays";
+  if (["土","日"].every(day => days.includes(day)) && days.length === 2) return currentLanguage==="ja"?"週末":"Weekends";
   return days.join(" · ");
 }
 function renderAlarms() {
@@ -256,7 +256,7 @@ function dateStatus(key) {
 }
 function renderHistory() {
   if (!calendarDays || !monthLabel || !historyDetail) return;
-  monthLabel.textContent = new Intl.DateTimeFormat("en", {month:"long",year:"numeric"}).format(historyMonth);
+  monthLabel.textContent = new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US", {month:"long",year:"numeric"}).format(historyMonth);
   calendarDays.innerHTML = "";
   const first = new Date(historyMonth.getFullYear(),historyMonth.getMonth(),1);
   const offset = (first.getDay()+6)%7;
@@ -279,7 +279,7 @@ function renderHistoryDetail() {
   historyDetail.innerHTML = "";
   const date = new Date(selectedHistoryDate+"T12:00:00");
   const heading=document.createElement("h2");
-  heading.textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(date);
+  heading.textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(date);
   const records=recordsForDate(selectedHistoryDate);
   const list=document.createElement("div");list.className="history-record-list";
   if(!records.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No records for this day yet.";list.append(empty);}
@@ -334,7 +334,7 @@ function renderAnalytics() {
   document.getElementById("successRate").textContent=total?Math.round(completed/total*100)+"%":"—";
   document.getElementById("successCount").textContent=total?total+" recorded wake-ups":"No records yet";
   document.getElementById("weeklyRange").textContent=weekStart+" — "+todayKey;
-  document.getElementById("monthlyRange").textContent=new Intl.DateTimeFormat("en",{month:"long",year:"numeric"}).format(todayDate);
+  document.getElementById("monthlyRange").textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{month:"long",year:"numeric"}).format(todayDate);
   document.getElementById("completedTotal").textContent=String(completed);
   document.getElementById("missedTotal").textContent=String(missed);
   document.getElementById("completedBar").style.width=(total?completed/total*100:0)+"%";
@@ -357,9 +357,41 @@ function renderAnalytics() {
     if(record){bar.style.height=(35+(max===min?50:(max-record.time)/(max-min)*55))+"%";bar.title=record.label;bar.setAttribute("aria-label",key+" "+record.label);}
     else{bar.classList.add("trend-empty");bar.style.height="7%";bar.setAttribute("aria-label",key+" no timed record");}
     const time=document.createElement("span");time.className="trend-time";time.textContent=record?record.label:"—";
-    const day=document.createElement("span");day.className="trend-day";day.textContent=new Intl.DateTimeFormat("en",{weekday:"short"}).format(date);
+    const day=document.createElement("span");day.className="trend-day";day.textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{weekday:"short"}).format(date);
     column.append(time,bar,day);chart.append(column);
   }
 }
 const analyticsNav=document.querySelectorAll('[data-view="analytics"]');
 analyticsNav.forEach(button=>button.addEventListener("click",renderAnalytics));
+
+
+// Bilingual interface: Japanese and English.
+const LANGUAGE_KEY="wakey.language.v1";
+const translations={"WORKSPACE":"ワークスペース","Home":"ホーム","Alarms":"アラーム","Missions":"ミッション","History":"履歴","Analytics":"分析","Settings":"設定","A BETTER START, EVERY DAY.":"毎日に、より良い目覚めを。","YOUR MORNING, IN CONTROL":"朝を、自分の手でコントロール","Good morning":"おはようございます","PROTOTYPE":"試作版","CURRENT TIME":"現在時刻","LIVE LOCAL CLOCK":"現在地の時刻","YOUR SCHEDULE":"スケジュール","View all":"すべて見る","Weekdays · Wake up":"平日・起床","Saturday · Slow morning":"土曜日・ゆっくり起床","Sunday · Day off":"日曜日・休日","WAKE-UP MISSION":"起床ミッション","Start with intention.":"意識して一日を始めよう。","Choose a small challenge to begin your day.":"小さなチャレンジで一日を始めましょう。","Explore missions":"ミッションを見る","YOUR INSIGHTS":"あなたのインサイト","Build your rhythm.":"自分のリズムをつくろう。","Your wake-up history and trends will live here.":"起床履歴や傾向をここで確認できます。","View analytics":"分析を見る","Prototype notice":"試作版について","YOUR RECORDS":"あなたの記録","Look back on your mornings.":"毎朝の記録を振り返りましょう。","LOCAL RECORDS":"端末内の記録","Completed":"起床成功","Not completed":"起床未達成","YOUR PATTERNS":"起床パターン","Understand your mornings and build a steady rhythm.":"朝の傾向を把握して、安定したリズムをつくりましょう。","LOCAL INSIGHTS":"端末内の分析","THIS WEEK":"今週","completed wake-ups":"起床成功回数","Last 7 days":"直近7日間","THIS MONTH":"今月","Current month":"今月","SUCCESS RATE":"成功率","of recorded wake-ups":"全記録に対する割合","No records yet":"記録はまだありません","WAKE-UP TREND":"起床時刻の推移","Recorded times":"記録された時刻","RECORD BREAKDOWN":"記録の内訳","Monthly overview":"月間概要","PREFERENCES":"環境設定","Settings.":"設定。","Customize your WAKEY. experience.":"WAKEY.の使い方をカスタマイズします。","LOCAL SETTINGS":"端末内の設定","DISPLAY":"表示","Language":"言語","Choose the language used throughout WAKEY.":"WAKEY.全体で使用する言語を選択します。","APP LANGUAGE":"アプリの表示言語","Your choice is saved on this device and applied to all screens.":"選択した言語はこの端末に保存され、すべての画面に反映されます。","ABOUT LANGUAGE SUPPORT":"言語対応について","Bilingual interface":"日本語・English","WAKEY. supports Japanese and English. Alarm labels you enter yourself are kept as entered.":"WAKEY.は日本語と英語に対応しています。自分で入力したアラーム名は入力した表記のまま保持されます。","Edit":"編集","Delete":"削除","Every day":"毎日","Weekdays":"平日","Weekends":"週末","Once":"1回のみ","Cancel":"キャンセル","Save alarm":"保存","Add alarm":"アラームを追加","New alarm":"新しいアラーム","Edit alarm":"アラームを編集","TIME":"時刻","LABEL":"ラベル","REPEAT":"繰り返し","ALARM SETTINGS":"アラーム設定","WAKE-UP EXPERIENCE":"起床時の動作","ALARM SOUND":"アラーム音","SNOOZE INTERVAL":"スヌーズ間隔","Vibration enabled":"バイブレーションを有効にする","DISMISS MISSION":"解除ミッション","No mission":"ミッションなし","Quick math":"計算チャレンジ","Memory sequence":"記憶チャレンジ","QR check-in (planned)":"QRチェックイン（予定）","Classic beep":"クラシックビープ","Soft morning":"ソフトモーニング","Digital pulse":"デジタルパルス","Silent (visual prototype)":"サイレント（画面上の試作）","5 minutes":"5分","8 minutes":"8分","10 minutes":"10分","15 minutes":"15分","Off":"オフ","DEMO MODE":"デモモード","A little challenge to start your day.":"小さなチャレンジで一日を始めよう。","Solve a short calculation to complete the mission.":"簡単な計算問題を解いてミッションをクリアします。","Start mission":"ミッション開始","Remember the numbers, then enter them in order.":"数字を覚えて、順番どおりに入力します。","QR check-in":"QRチェックイン","Scan a chosen QR code to complete a future mission.":"QRコードを読み取ってクリアするミッション（今後対応予定）。","COMING IN A LATER BUILD":"今後のアップデートで対応","MISSION READY":"ミッション準備完了","Choose your challenge.":"チャレンジを選んでください。","Your demo progress stays on this screen.":"デモの進行状況はこの画面に表示されます。","No records for this day yet.":"この日の記録はありません。","Wake-up completed":"起床成功","Manual entry":"手動入力","＋ Log completed":"＋ 起床成功を記録","＋ Log not completed":"＋ 起床未達成を記録","No alarms yet.":"アラームはまだありません。","Tap “Add alarm” to create your first one.":"「アラームを追加」から作成できます。","Delete this alarm?":"このアラームを削除しますか？","Solve to continue.":"問題を解いて進みましょう。","Your answer":"答えを入力","Check answer":"答え合わせ","Not quite. Try again.":"違います。もう一度試してください。","Remember this sequence.":"この数字を覚えてください。","The sequence will hide in a moment.":"まもなく数字が隠れます。","Now enter the four digits in order.":"4桁の数字を順番どおりに入力してください。","4 digits":"4桁の数字","Check sequence":"確認する","That sequence doesn't match. Try again.":"数字が一致しません。もう一度試してください。","MISSION COMPLETE":"ミッションクリア","Correct. Mission complete.":"正解です。ミッションクリア！","Great memory. Mission complete.":"よく覚えました。ミッションクリア！","Choose another mission":"別のミッションを選ぶ"};
+let currentLanguage=localStorage.getItem(LANGUAGE_KEY)||"ja";
+if(!["ja","en"].includes(currentLanguage))currentLanguage="ja";
+function translated(value){
+ if(currentLanguage==="en")return value;
+ const trimmed=value.trim();
+ return translations[trimmed]===undefined?value:value.replace(trimmed,translations[trimmed]);
+}
+function translateTree(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>node.nodeValue=translated(node.nodeValue));
+ root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>["placeholder","aria-label","title"].forEach(a=>{const v=el.getAttribute(a);if(v)el.setAttribute(a,translated(v));}));
+}
+function applyLanguage(){
+ document.documentElement.lang=currentLanguage;
+ document.title=currentLanguage==="ja"?"WAKEY. — 毎日に、より良い目覚めを。":"WAKEY. — Wake up. Take control.";
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=document.title;
+ translateTree();
+ const selector=document.getElementById("languageSelect");if(selector)selector.value=currentLanguage;
+ const locale=currentLanguage==="ja"?"ja-JP":"en-US";
+ document.getElementById("todayLabel").textContent=new Intl.DateTimeFormat(locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
+ renderAlarms();renderHistory();renderAnalytics();
+}
+document.getElementById("languageSelect")?.addEventListener("change",event=>{currentLanguage=event.target.value;localStorage.setItem(LANGUAGE_KEY,currentLanguage);applyLanguage();});
+const languageObserver=new MutationObserver(records=>{if(currentLanguage==="ja")records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translated(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);}));});
+languageObserver.observe(document.body,{childList:true,subtree:true});
+applyLanguage();
