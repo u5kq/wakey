@@ -86,7 +86,16 @@
           <div class="dialog-actions"><button type="button" class="outline-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save alarm</button></div>
         </form>
       </dialog>
-      <section class="view placeholder-view" id="missionsView"><p class="eyebrow">WAKE-UP EXPERIENCE</p><h1>Missions<span>.</span></h1><p>Mission selection and completion flows will be implemented in Phase 04.</p></section>
+      <section class="view missions-view" id="missionsView">
+        <div class="page-heading"><div><p class="eyebrow">WAKE-UP EXPERIENCE</p><h1>Missions<span>.</span></h1><p class="muted">A little challenge to start your day.</p></div><span class="status-chip">DEMO MODE</span></div>
+        <div class="mission-grid">
+          <article class="mission-card"><span class="mission-number">01 / THINK</span><div class="mission-symbol">＋</div><h2>Quick math</h2><p>Solve a short calculation to complete the mission.</p><button class="primary-button" data-start-mission="math">Start mission ↗</button></article>
+          <article class="mission-card"><span class="mission-number">02 / REMEMBER</span><div class="mission-symbol">▦</div><h2>Memory sequence</h2><p>Remember the numbers, then enter them in order.</p><button class="primary-button" data-start-mission="memory">Start mission ↗</button></article>
+          <article class="mission-card mission-card-muted"><span class="mission-number">03 / MOVE</span><div class="mission-symbol">⌗</div><h2>QR check-in</h2><p>Scan a chosen QR code to complete a future mission.</p><span class="coming-soon">COMING IN A LATER BUILD</span></article>
+        </div>
+        <section class="mission-stage" id="missionStage" aria-live="polite"><p class="eyebrow">MISSION READY</p><h2>Choose your challenge.</h2><p class="muted">Your demo progress stays on this screen.</p></section>
+        <p class="prototype-warning"><strong>Prototype notice</strong> — Missions are interactive demonstrations only. They do not control a real alarm or prevent an alarm from sounding.</p>
+      </section>
       <section class="view placeholder-view" id="historyView"><p class="eyebrow">YOUR RECORDS</p><h1>History<span>.</span></h1><p>Wake-up records will be implemented in Phase 05.</p></section>
       <section class="view placeholder-view" id="analyticsView"><p class="eyebrow">YOUR PATTERNS</p><h1>Analytics<span>.</span></h1><p>Wake-up insights will be implemented in Phase 06.</p></section>
       <section class="view placeholder-view" id="settingsView"><p class="eyebrow">PREFERENCES</p><h1>Settings<span>.</span></h1><p>Personal settings will be implemented in a later phase.</p></section>
