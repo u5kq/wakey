@@ -218,6 +218,22 @@ let activeMission = null;
 let memoryAnswer = "";
 let memoryTimer = null;
 
+function missionProgressLabel() {
+  if (!configuredMissionRun) return null;
+  return `STEP ${String(configuredMissionRun.index + 1).padStart(2,"0")} / ${String(configuredMissionRun.sequence.length).padStart(2,"0")}`;
+}
+function prepareMissionStage() {
+  missionStage.classList.remove("is-complete");
+  missionStage.classList.add("is-active", "mission-enter");
+  window.requestAnimationFrame(() => missionStage.classList.remove("mission-enter"));
+  const progress = missionProgressLabel();
+  if (progress) {
+    const label = document.createElement("p");
+    label.className = "mission-progress-label";
+    label.textContent = progress;
+    missionStage.append(label);
+  }
+}
 function startMathMission() {
   activeMission = "math";
   const a = Math.floor(Math.random() * 8) + 3;
@@ -225,6 +241,7 @@ function startMathMission() {
   const answer = a + b;
   missionStage.innerHTML = "";
   const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = "MISSION 01 / QUICK MATH";
+  missionStage.append(eyebrow); prepareMissionStage();
   const heading = document.createElement("h2"); heading.textContent = "Solve to continue.";
   const question = document.createElement("p"); question.className = "mission-question"; question.textContent = a + " + " + b + " = ?";
   const form = document.createElement("form"); form.className = "mission-answer-form";
@@ -232,7 +249,7 @@ function startMathMission() {
   const submit = document.createElement("button"); submit.className = "primary-button"; submit.type = "submit"; submit.textContent = "Check answer";
   const feedback = document.createElement("p"); feedback.className = "mission-feedback"; feedback.setAttribute("aria-live","polite");
   form.append(input,submit); form.addEventListener("submit",event=>{event.preventDefault(); if(Number(input.value)===answer){completeMissionStep("Correct. Mission complete.");}else{feedback.textContent="Not quite. Try again.";input.select();}});
-  missionStage.append(eyebrow,heading,question,form,feedback); input.focus();
+  missionStage.append(heading,question,form,feedback); input.focus();
 }
 function startMemoryMission() {
   activeMission = "memory";
@@ -240,10 +257,11 @@ function startMemoryMission() {
   memoryAnswer = String(Math.floor(1000 + Math.random()*9000));
   missionStage.innerHTML = "";
   const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = "MISSION 02 / MEMORY SEQUENCE";
+  missionStage.append(eyebrow); prepareMissionStage();
   const heading = document.createElement("h2"); heading.textContent = "Remember this sequence.";
   const sequence = document.createElement("div"); sequence.className = "memory-sequence"; sequence.textContent = memoryAnswer;
   const hint = document.createElement("p"); hint.className = "muted"; hint.textContent = "The sequence will hide in a moment.";
-  missionStage.append(eyebrow,heading,sequence,hint);
+  missionStage.append(heading,sequence,hint);
   memoryTimer = window.setTimeout(()=>{
     if(activeMission!=="memory") return;
     sequence.textContent = "••••";
@@ -315,6 +333,9 @@ function completeMissionStep(message) {
     ? (currentLanguage === "ja" ? "次のミッションへ →" : "Next mission →")
     : (currentLanguage === "ja" ? "シーケンスを完了" : "Complete sequence");
   missionStage.innerHTML = "";
+  missionStage.classList.remove("is-active", "mission-enter");
+  missionStage.classList.add("is-complete", "mission-enter");
+  window.requestAnimationFrame(() => missionStage.classList.remove("mission-enter"));
   const eyebrow = document.createElement("p");
   eyebrow.className = "eyebrow";
   eyebrow.textContent = (currentLanguage === "ja" ? "STEP " : "STEP ") + String(completedIndex + 1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
@@ -337,6 +358,9 @@ function completeMissionStep(message) {
 runMissionSequenceButton?.addEventListener("click",startConfiguredMissionSequence);
 function showMissionSuccess(message) {
   activeMission = null;
+  missionStage.classList.remove("is-active", "mission-enter");
+  missionStage.classList.add("is-complete", "mission-enter");
+  window.requestAnimationFrame(() => missionStage.classList.remove("mission-enter"));
   window.clearTimeout(memoryTimer);
   missionStage.innerHTML = "";
   const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent="MISSION COMPLETE";
