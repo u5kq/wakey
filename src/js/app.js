@@ -3,11 +3,19 @@ const views = document.querySelectorAll(".view");
 const sidebar = document.getElementById("sidebar");
 const menuButton = document.getElementById("menuButton");
 
-function showView(name) {
+function showView(name, updateLocation = true) {
+  if (!document.getElementById(name + "View")) return;
   views.forEach((view) => view.classList.toggle("active-view", view.id === name + "View"));
   document.querySelectorAll(".nav-item[data-view]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.view === name);
+    const active = button.dataset.view === name;
+    button.classList.toggle("active", active);
+    if (button.classList.contains("nav-item")) {
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    }
   });
+  if (updateLocation && window.location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  if (name === "analytics") renderAnalytics();
   sidebar.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
 }
@@ -15,10 +23,24 @@ function showView(name) {
 navButtons.forEach((button) => {
   button.addEventListener("click", () => showView(button.dataset.view));
 });
+const initialView = window.location.hash.slice(1);
+showView(document.getElementById(initialView + "View") ? initialView : "home", false);
+window.addEventListener("hashchange", () => {
+  const requested = window.location.hash.slice(1);
+  if (document.getElementById(requested + "View")) showView(requested, false);
+});
 
 menuButton.addEventListener("click", () => {
   const isOpen = sidebar.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) sidebar.querySelector("button")?.focus();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && sidebar.classList.contains("open")) {
+    sidebar.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.focus();
+  }
 });
 
 const today = new Intl.DateTimeFormat("ja-JP", {
@@ -59,6 +81,7 @@ window.setTimeout(() => {
 // Phase 02 — browser-only alarm management.
 const STORAGE_KEY = "wakey.alarms.v1";
 const alarmList = document.getElementById("alarmManagerList");
+const homeAlarmList = document.getElementById("homeAlarmList");
 const alarmDialog = document.getElementById("alarmDialog");
 const alarmForm = document.getElementById("alarmForm");
 const dayInputs = [...document.querySelectorAll("#dayPicker input")];
@@ -72,8 +95,35 @@ function loadAlarms() {
   } catch { return []; }
 }
 function saveAlarms() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(alarms));
-  renderAlarms();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(alarms));
+    renderAlarms();
+    renderHomeAlarms();
+  } catch (error) {
+    window.alert(currentLanguage === "ja" ? "保存できませんでした。ブラウザの保存設定を確認してください。" : "Could not save. Please check your browser storage settings.");
+  }
+}
+function renderHomeAlarms() {
+  if (!homeAlarmList) return;
+  homeAlarmList.innerHTML = "";
+  const upcoming = [...alarms].sort((a,b) => a.time.localeCompare(b.time)).slice(0,4);
+  if (!upcoming.length) {
+    const empty = document.createElement("p");
+    empty.className = "home-empty";
+    empty.textContent = currentLanguage === "ja" ? "アラームはまだありません。アラームを追加してみましょう。" : "No alarms yet. Add an alarm to get started.";
+    homeAlarmList.append(empty);
+    return;
+  }
+  upcoming.forEach(alarm => {
+    const row = document.createElement("article"); row.className = "alarm-row";
+    const symbol = document.createElement("div"); symbol.className = "alarm-symbol"; symbol.textContent = "◷";
+    const info = document.createElement("div"); info.className = "alarm-info";
+    const time = document.createElement("strong"); time.textContent = alarm.time;
+    const label = document.createElement("span"); label.textContent = (alarm.days?.length ? repeatText(alarm.days) : (currentLanguage === "ja" ? "1回のみ" : "Once")) + " · " + (alarm.label || (currentLanguage === "ja" ? "アラーム" : "Alarm"));
+    info.append(time,label);
+    const state = document.createElement("span"); state.className = "alarm-state" + (alarm.enabled ? " on" : ""); state.textContent = alarm.enabled ? (currentLanguage === "ja" ? "オン" : "ON") : (currentLanguage === "ja" ? "オフ" : "OFF");
+    row.append(symbol,info,state); homeAlarmList.append(row);
+  });
 }
 function repeatText(days) {
   if (!days.length) return currentLanguage==="ja"?"1回のみ":"Once";
@@ -112,13 +162,13 @@ function renderAlarms() {
     actions.className = "alarm-actions";
     const toggle = document.createElement("input");
     toggle.type = "checkbox"; toggle.className = "alarm-toggle";
-    toggle.checked = alarm.enabled; toggle.setAttribute("aria-label", "Enable " + (alarm.label || "alarm"));
+    toggle.checked = alarm.enabled; toggle.setAttribute("role", "switch"); toggle.setAttribute("aria-label", (currentLanguage === "ja" ? "アラームを有効にする：" : "Enable alarm: ") + (alarm.label || "alarm"));
     toggle.addEventListener("change", () => { alarm.enabled = toggle.checked; saveAlarms(); });
     const edit = document.createElement("button");
-    edit.className = "small-action"; edit.textContent = "Edit";
+    edit.className = "small-action"; edit.textContent = currentLanguage === "ja" ? "編集" : "Edit"; edit.setAttribute("aria-label", (currentLanguage === "ja" ? "編集：" : "Edit: ") + (alarm.label || alarm.time));
     edit.addEventListener("click", () => openAlarmDialog(alarm.id));
     const remove = document.createElement("button");
-    remove.className = "small-action danger"; remove.textContent = "Delete";
+    remove.className = "small-action danger"; remove.textContent = currentLanguage === "ja" ? "削除" : "Delete"; remove.setAttribute("aria-label", (currentLanguage === "ja" ? "削除：" : "Delete: ") + (alarm.label || alarm.time));
     remove.addEventListener("click", () => {
       if (window.confirm("Delete this alarm?")) { alarms = alarms.filter(item => item.id !== alarm.id); saveAlarms(); }
     });
@@ -162,6 +212,7 @@ alarmForm?.addEventListener("submit", event => {
   alarmDialog.close();
 });
 renderAlarms();
+renderHomeAlarms();
 
 
 // Phase 04 — interactive mission demonstrations.
@@ -334,7 +385,7 @@ function renderAnalytics() {
   document.getElementById("monthlyCompleted").textContent=String(completed);
   document.getElementById("successRate").textContent=total?Math.round(completed/total*100)+"%":"—";
   document.getElementById("successCount").textContent=total?(currentLanguage==="ja"?total+"件の記録":total+" recorded wake-ups"):(currentLanguage==="ja"?"記録はまだありません":"No records yet");
-  document.getElementById("weeklyRange").textContent=weekStart+" — "+todayKey;
+  document.getElementById("weeklyRange").textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{month:"numeric",day:"numeric"}).format(dateAtOffset(6))+" — "+new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{month:"numeric",day:"numeric"}).format(todayDate);
   document.getElementById("monthlyRange").textContent=new Intl.DateTimeFormat(currentLanguage==="ja"?"ja-JP":"en-US",{month:"long",year:"numeric"}).format(todayDate);
   document.getElementById("completedTotal").textContent=String(completed);
   document.getElementById("missedTotal").textContent=String(missed);
@@ -363,7 +414,7 @@ function renderAnalytics() {
   }
 }
 const analyticsNav=document.querySelectorAll('[data-view="analytics"]');
-analyticsNav.forEach(button=>button.addEventListener("click",renderAnalytics));
+
 
 
 // Bilingual interface: Japanese and English.
