@@ -74,3 +74,6 @@ Complete one phase at a time. Each phase needs:
 - [x] Localize dates, weekdays, calendar labels, and analytics periods
 - [x] Preserve user-entered alarm labels
 - [x] Apply language choice to dynamically rendered content
+
+- [x] Preserve original English text when switching languages in either direction
+- [x] Keep custom alarm labels unchanged when translating the interface
