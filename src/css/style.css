@@ -70,3 +70,33 @@
 .mission-success-copy{font-size:14px;color:#777}
 @media(max-width:850px){.mission-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.mission-grid{grid-template-columns:1fr}.mission-card{min-height:215px}.mission-answer-form{flex-direction:column}.mission-answer-form .primary-button{align-self:flex-start}.mission-stage{padding:20px}}
+
+
+/* Phase 05 — history calendar */
+.history-calendar,.history-detail{max-width:760px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.calendar-heading h2{font-size:19px;letter-spacing:-.5px;margin:0}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-weekdays{margin-bottom:8px}
+.calendar-weekdays span{font-size:9px;letter-spacing:.7px;color:#aaa;padding:7px 0}
+.calendar-day{position:relative;aspect-ratio:1;border:1px solid transparent;border-radius:9px;background:transparent;color:#333;font:inherit;font-size:13px;cursor:pointer}
+.calendar-day:hover{background:#f0f0ed}
+.calendar-day.selected{border-color:#171717;background:#f0f0ed;font-weight:700}
+.calendar-day.has-completed::after,.calendar-day.has-missed::after{content:"";position:absolute;bottom:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%}
+.calendar-day.has-completed::after{background:#171717}
+.calendar-day.has-missed::after{background:#aaa}
+.history-legend{display:flex;gap:18px;margin-top:18px;color:#888;font-size:10px}
+.history-legend span{display:flex;align-items:center;gap:6px}
+.history-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.legend-success{background:#171717}.legend-missed{background:#aaa}
+.history-detail{margin-top:14px}
+.history-detail h2{font-size:17px;margin:0 0 15px}
+.history-record-list{display:grid;gap:8px}
+.history-record{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px}
+.history-record-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eee;font-size:14px}
+.history-record-mark.missed{color:#888;background:#f1f1ee}
+.history-record-info{display:grid;gap:4px}
+.history-record-info strong{font-size:12px}.history-record-info span{font-size:10px;color:#999}
+.history-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.history-actions .outline-button{margin:0}
+@media(max-width:520px){.history-calendar,.history-detail{padding:15px}.calendar-weekdays,.calendar-days{gap:2px}.calendar-day{border-radius:7px;font-size:12px}.calendar-day.has-completed::after,.calendar-day.has-missed::after{bottom:3px}}
