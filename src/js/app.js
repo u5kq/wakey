@@ -161,3 +161,60 @@ alarmForm?.addEventListener("submit", event => {
   alarmDialog.close();
 });
 renderAlarms();
+
+
+// Phase 04 — interactive mission demonstrations.
+const missionStage = document.getElementById("missionStage");
+let activeMission = null;
+let memoryAnswer = "";
+let memoryTimer = null;
+
+function startMathMission() {
+  activeMission = "math";
+  const a = Math.floor(Math.random() * 8) + 3;
+  const b = Math.floor(Math.random() * 8) + 2;
+  const answer = a + b;
+  missionStage.innerHTML = "";
+  const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = "MISSION 01 / QUICK MATH";
+  const heading = document.createElement("h2"); heading.textContent = "Solve to continue.";
+  const question = document.createElement("p"); question.className = "mission-question"; question.textContent = a + " + " + b + " = ?";
+  const form = document.createElement("form"); form.className = "mission-answer-form";
+  const input = document.createElement("input"); input.className = "text-input"; input.type = "number"; input.inputMode = "numeric"; input.placeholder = "Your answer"; input.setAttribute("aria-label","Answer"); input.required = true;
+  const submit = document.createElement("button"); submit.className = "primary-button"; submit.type = "submit"; submit.textContent = "Check answer";
+  const feedback = document.createElement("p"); feedback.className = "mission-feedback"; feedback.setAttribute("aria-live","polite");
+  form.append(input,submit); form.addEventListener("submit",event=>{event.preventDefault(); if(Number(input.value)===answer){showMissionSuccess("Correct. Mission complete.");}else{feedback.textContent="Not quite. Try again.";input.select();}});
+  missionStage.append(eyebrow,heading,question,form,feedback); input.focus();
+}
+function startMemoryMission() {
+  activeMission = "memory";
+  window.clearTimeout(memoryTimer);
+  memoryAnswer = String(Math.floor(1000 + Math.random()*9000));
+  missionStage.innerHTML = "";
+  const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = "MISSION 02 / MEMORY SEQUENCE";
+  const heading = document.createElement("h2"); heading.textContent = "Remember this sequence.";
+  const sequence = document.createElement("div"); sequence.className = "memory-sequence"; sequence.textContent = memoryAnswer;
+  const hint = document.createElement("p"); hint.className = "muted"; hint.textContent = "The sequence will hide in a moment.";
+  missionStage.append(eyebrow,heading,sequence,hint);
+  memoryTimer = window.setTimeout(()=>{
+    if(activeMission!=="memory") return;
+    sequence.textContent = "••••";
+    hint.textContent = "Now enter the four digits in order.";
+    const form=document.createElement("form");form.className="mission-answer-form";
+    const input=document.createElement("input");input.className="text-input";input.type="text";input.inputMode="numeric";input.pattern="[0-9]{4}";input.maxLength=4;input.placeholder="4 digits";input.setAttribute("aria-label","Four digit sequence");input.required=true;
+    const submit=document.createElement("button");submit.className="primary-button";submit.type="submit";submit.textContent="Check sequence";
+    const feedback=document.createElement("p");feedback.className="mission-feedback";feedback.setAttribute("aria-live","polite");
+    form.append(input,submit);form.addEventListener("submit",event=>{event.preventDefault();if(input.value===memoryAnswer){showMissionSuccess("Great memory. Mission complete.");}else{feedback.textContent="That sequence doesn't match. Try again.";input.select();}});
+    missionStage.append(form,feedback);input.focus();
+  },3500);
+}
+function showMissionSuccess(message) {
+  activeMission = null;
+  window.clearTimeout(memoryTimer);
+  missionStage.innerHTML = "";
+  const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent="MISSION COMPLETE";
+  const heading=document.createElement("h2");heading.textContent="✓";
+  const copy=document.createElement("p");copy.className="mission-success-copy";copy.textContent=message;
+  const again=document.createElement("button");again.className="outline-button";again.textContent="Choose another mission";again.addEventListener("click",()=>{missionStage.innerHTML='<p class="eyebrow">MISSION READY</p><h2>Choose your challenge.</h2><p class="muted">Your demo progress stays on this screen.</p>';});
+  missionStage.append(eyebrow,heading,copy,again);
+}
+document.querySelectorAll("[data-start-mission]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.startMission==="math")startMathMission();if(button.dataset.startMission==="memory")startMemoryMission();missionStage.scrollIntoView({behavior:"smooth",block:"start"});}));
