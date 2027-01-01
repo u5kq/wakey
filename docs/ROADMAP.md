@@ -23,10 +23,10 @@
 - [x] Add validation and empty states
 
 ## Phase 03 — Alarm customization
-- [ ] Sound preferences
-- [ ] Snooze settings
-- [ ] Vibration preference
-- [ ] Per-alarm mission settings
+- [x] Sound preferences (preset selection UI; no actual playback in web prototype)
+- [x] Snooze settings (per-alarm saved preference)
+- [x] Vibration preference (per-alarm saved preference; device vibration not active)
+- [x] Per-alarm mission settings (selection saved; mission flow comes in Phase 04)
 
 ## Phase 04 — Mission experience
 - [ ] Mission selection
